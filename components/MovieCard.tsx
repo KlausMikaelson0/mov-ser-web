@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { Plus, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import type { Movie } from "@/lib/tmdb/types";
 import { tmdbImageUrl } from "@/lib/tmdb/image";
 import { cn } from "@/lib/cn";
+import { MyListButton } from "@/components/MyListButton";
 
 function yearFromDate(date: string | null) {
   if (!date) return "—";
@@ -88,14 +89,7 @@ export function MovieCard({ movie }: { movie: Movie }) {
           <p className="line-clamp-3 text-xs leading-relaxed text-white/75">{movie.overview || "No overview available."}</p>
 
           <div className="mt-3 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/15"
-              aria-label="Add to My List (Supabase auth coming soon)"
-            >
-              <Plus className="h-4 w-4 text-gc-gold" />
-              My List
-            </button>
+            <MyListButton tmdbId={movie.id} />
             <div className="text-[11px] text-white/60">No ads</div>
           </div>
         </div>
