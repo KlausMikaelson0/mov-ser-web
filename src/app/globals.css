@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --gca-bg: #000000;
+  --gca-fg: #ffffff;
+  --gca-muted: rgba(255, 255, 255, 0.72);
+  --gca-red: #e50914;
+  --gca-gold: #d4af37;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--gca-bg);
+  color: var(--gca-fg);
+  font-feature-settings: "ss01" 1, "ss02" 1, "cv01" 1;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--gca-red) 35%, black);
+}
+
